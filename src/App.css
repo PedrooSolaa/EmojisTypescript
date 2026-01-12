@@ -40,3 +40,10 @@
 .read-the-docs {
   color: #888;
 }
+
+.emotis-list {
+  display: flex;
+  flex-direction: row; /* horizontal (es el valor por defecto) */
+  gap: 12px; /* espacio entre elementos */
+  align-items: center; /* alinea verticalmente */
+}

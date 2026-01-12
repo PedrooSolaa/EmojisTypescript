@@ -1,35 +1,125 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import EmotiList from "./Input/EmotiList.tsx";
+import EmotiShow from "./Output/EmotiShow.tsx";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+type Emoti = {
+  id: number;
+  symbol: string;
+  name: string;
+  meaning: string;
+};
+
+const emotis: Emoti[] = [
+  {
+    id: 1,
+    symbol: "😀",
+    name: "grinning face",
+    meaning: "Sonrisa grande, felicidad o saludo amigable",
+  },
+  {
+    id: 2,
+    symbol: "😂",
+    name: "face with tears of joy",
+    meaning: "Algo es tan gracioso que hace llorar de risa",
+  },
+  {
+    id: 3,
+    symbol: "🥰",
+    name: "smiling face with hearts",
+    meaning: "Amor, cariño o adoración",
+  },
+  {
+    id: 4,
+    symbol: "😎",
+    name: "cool face",
+    meaning: "Actitud confiada, estilo o relajación",
+  },
+  {
+    id: 5,
+    symbol: "🤔",
+    name: "thinking face",
+    meaning: "Pensando, dudando o reflexionando",
+  },
+  {
+    id: 6,
+    symbol: "😴",
+    name: "sleeping face",
+    meaning: "Sueño, cansancio o aburrimiento",
+  },
+  {
+    id: 7,
+    symbol: "😢",
+    name: "crying face",
+    meaning: "Tristeza o decepción",
+  },
+  {
+    id: 8,
+    symbol: "😡",
+    name: "angry face",
+    meaning: "Enojo, frustración o molestia",
+  },
+  {
+    id: 9,
+    symbol: "😱",
+    name: "screaming face",
+    meaning: "Sorpresa, miedo o shock",
+  },
+  {
+    id: 10,
+    symbol: "🤩",
+    name: "star struck",
+    meaning: "Fascinación, emoción o admiración",
+  },
+  {
+    id: 11,
+    symbol: "🥳",
+    name: "party face",
+    meaning: "Fiesta, celebración o logro",
+  },
+  {
+    id: 12,
+    symbol: "😇",
+    name: "angel face",
+    meaning: "Inocencia, bondad o buena intención",
+  },
+  {
+    id: 13,
+    symbol: "🤯",
+    name: "mind blown",
+    meaning: "Algo impresionante o sorprendente",
+  },
+  {
+    id: 14,
+    symbol: "🤗",
+    name: "hugging face",
+    meaning: "Abrazo, apoyo o afecto",
+  },
+  {
+    id: 15,
+    symbol: "🙃",
+    name: "upside down face",
+    meaning: "Sarcasmo, broma o ironía",
+  },
+];
+
+const emotivacio: Emoti = {
+  id: 0,
+  symbol: "",
+  name: "",
+  meaning: "",
+};
+
+export default function App() {
+  const [Seleccionado, setSeleccionado] = useState<Emoti>(emotivacio);
 
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        <h1>Emotis y sus significados</h1>
+        <EmotiList emotis={emotis} onSeleccion={setSeleccionado} />
+        <EmotiShow emoti={Seleccionado} />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
-
-export default App
