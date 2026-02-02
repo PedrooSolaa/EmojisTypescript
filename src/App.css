@@ -44,6 +44,77 @@
 .emotis-list {
   display: flex;
   flex-direction: row; /* horizontal (es el valor por defecto) */
+  flex-wrap: wrap; /* permite que los elementos se ajusten a nuevas líneas */
   gap: 12px; /* espacio entre elementos */
   align-items: center; /* alinea verticalmente */
+  justify-content: center; /* centra horizontalmente */
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.emotis-icon button {
+  position: relative;
+  font-size: 3rem;
+  background: none;
+  border: 2px solid #646cff;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 80px;
+  min-height: 80px;
+}
+
+.emotis-icon button:hover {
+  background-color: #646cff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(100, 108, 255, 0.4);
+}
+
+.emotis-icon button:active {
+  transform: scale(0.95);
+}
+
+.emotis-icon .contador {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background-color: #ff4444;
+  color: white;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emotis-show {
+  margin-top: 30px;
+  padding: 30px;
+  border: 2px solid #646cff;
+  border-radius: 16px;
+  background-color: rgba(100, 108, 255, 0.1);
+  min-height: 200px;
+  transition: all 0.3s ease;
+}
+
+.emotis-show h2 {
+  color: #646cff;
+  margin-bottom: 15px;
+  text-transform: capitalize;
+}
+
+.emotis-show p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.emotis-show div p:first-of-type {
+  font-size: 4rem;
+  margin: 20px 0;
 }
